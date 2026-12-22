@@ -1,0 +1,43 @@
+/* Gedeeld door index.html en cpts.html.
+   Twee kanten: data-mode="attack" (donker) en data-mode="defense" (licht). */
+
+@font-face {
+  font-family: 'Archivo';
+  src: url('../fonts/archivo.woff2') format('woff2');
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('../fonts/jetbrains-mono.woff2') format('woff2');
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #0f0f0e;
+  --panel: #1a1a18;
+  --ink: #f4f3ef;
+  --muted: #b9b7af;
+  --line: #35342f;
+  --gold: #dba837;        /* vlakken, uit het logo */
+  --gold-text: #dba837;   /* goud als tekst, leesbaar op --bg */
+  --on-gold: #0f0f0e;
+  --font: 'Archivo', system-ui, sans-serif;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+:root[data-mode='defense'] {
+  color-scheme: light;
+  --bg: #f6f6f4;
+  --panel: #ffffff;
+  --ink: #131312;
+  --muted: #55534c;
+  --line: #d3d1c9;
+  --gold-text: #775400;
+}
+
+/* Wissel van kant: een veeg onder de hoek van het logo (zie js/mode.js) */
+::view-transition-old(root),
+::view-transition-new(root) { animation: none; mix-blend-mode: normal; }

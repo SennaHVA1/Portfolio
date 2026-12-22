@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /cpts.html
 
 Sitemap: https://sennahogendoorn.nl/sitemap.xml

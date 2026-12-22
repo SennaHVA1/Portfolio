@@ -1,17 +1,25 @@
 <!DOCTYPE html>
-<html lang="nl">
+<html lang="nl" data-mode="attack">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Senna Hogendoorn | Junior Offensive Security &amp; SOC</title>
   <meta name="description" content="Senna Hogendoorn is Young Professional Cyber Security bij SIVON en traint in pentesting en SOC-analyse via Hack The Box (CPTS, CJCA). HBO-ICT Cybersecurity, Hogeschool van Amsterdam. Purmerend, Noord-Holland.">
   <meta property="og:title" content="Senna Hogendoorn | Junior Offensive Security &amp; SOC">
-  <meta property="og:description" content="Young Professional Cyber Security bij SIVON via Breinstein. Bezig met CPTS, CJCA-examen in december 2026. Focus op pentesting en SOC-analyse.">
+  <meta property="og:description" content="Young Professional Cyber Security bij SIVON via Breinstein. Focus op pentesting en SOC-analyse. Bezig met CPTS, CJCA-examen ingeleverd.">
   <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://sennahogendoorn.nl/">
+  <meta property="og:image" content="https://sennahogendoorn.nl/logo_goat_2_BlackBackground.png">
   <meta property="profile:first_name" content="Senna">
   <meta property="profile:last_name" content="Hogendoorn">
   <meta property="profile:gender" content="male">
   <link rel="canonical" href="https://sennahogendoorn.nl/">
+  <meta name="theme-color" content="#0f0f0e">
+  <link rel="icon" type="image/png" href="logo_goat_2_BlackBackground.png">
+  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/mode.js"></script>
 
   <script type="application/ld+json">
   {
@@ -85,748 +93,291 @@
     "author": { "@id": "https://sennahogendoorn.nl/#senna" }
   }
   </script>
-  <meta name="theme-color" content="#06080e">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Syne:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="icon" type="image/png" href="logo_goat_2_BlackBackground.png">
+
 </head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-NNRWHPMVY2"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-NNRWHPMVY2');
-</script>
 <body>
+  <!-- Psst. Er zijn 5 easter eggs verstopt op deze site. De eerste staat in je console. -->
+  <a class="skip" href="#main">Naar de inhoud</a>
 
-  <!-- 🥚 Psst. Er zijn 5 easter eggs verstopt op deze site. Je hebt er al één gevonden. -->
+  <header class="nav">
+    <a href="#top" class="brand"><svg class="logo" viewBox="60 0 880 1000" aria-hidden="true"><path class="lg-gold" d="M502 8 732 144 733 276 499 140 386 208 387 254 811 498 811 192 925 259 926 744 811 809 812 634 269 320 266 147Z"/><path class="lg-ink" d="M191 192 191 364 734 678 734 857 499 992 264 856 269 621 388 688 388 793 498 857 613 792 614 745 192 500 192 811 75 744 78 258Z"/></svg><span>Senna Hogendoorn</span></a>
+    <nav id="menu" aria-label="Hoofdmenu">
+      <a href="#projects">Werk</a>
+      <a href="#skills">Skills</a>
+      <a href="#timeline">Ervaring</a>
+      <a href="#certs">Certificaten</a>
+      <a href="#about">Over mij</a>
+      <a href="cpts.html">Kennisbank</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <fieldset class="switch">
+      <legend>Bekijk de site vanuit</legend>
+      <label><input type="radio" name="mode" value="attack" checked><span>Aanval</span></label>
+      <label><input type="radio" name="mode" value="defense"><span>Verdediging</span></label>
+    </fieldset>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="menu">Menu</button>
+  </header>
 
-  <!-- Custom cursor -->
-  <div id="cur-ring"></div>
-  <div id="cur-dot"></div>
-
-  <!-- Navigation -->
-  <nav id="nav">
-    <a href="#hero" class="nav-logo">
-      <img src="logo_goat_2.png" alt="SH logo" class="nav-logo-img">
-      <span class="nav-logo-text">Senna Hogendoorn</span>
-    </a>
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#about">Over mij</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#timeline">Ervaring</a></li>
-      <li><a href="#projects">Projecten</a></li>
-      <li><a href="#traineeship">Traineeship</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <button class="nav-burger" id="navBurger" aria-label="Menu openen">
-      <span></span><span></span><span></span>
-    </button>
-  </nav>
-
-  <!-- ░░ HERO ░░ -->
-  <section id="hero">
-    <canvas id="hero-canvas"></canvas>
-    <div class="hero-veil"></div>
-
-    <div class="hero-inner">
-      <div class="hero-eyebrow">
-        <div class="hero-eyebrow-line"></div>
-        <span class="hero-eyebrow-text">Junior Offensive Security &amp; SOC · Purmerend, NL</span>
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-text">
+        <h1>Senna Hogendoorn</h1>
+        <p class="quote" data-side="attack">Nieuwsgierigheid is mijn wapen.</p>
+        <p class="quote" data-side="defense">Structuur is mijn verdediging.</p>
+        <p class="intro">Young Professional Cyber Security bij SIVON. Op weg naar pentester of SOC-analist, en daarom train ik beide kanten.</p>
+        <div class="actions">
+          <a class="btn" href="#projects">Bekijk mijn werk</a>
+          <a class="btn ghost" href="#contact">Contact</a>
+        </div>
       </div>
-      <h1 class="hero-name">
-        <span class="outline">Senna</span><br>Hogendoorn
-      </h1>
-      <p class="hero-role">Young Professional Cyber Security bij SIVON</p>
-      <p class="hero-tagline">
-        "Structuur is mijn verdediging.<br>
-        Nieuwsgierigheid is mijn wapen."
-      </p>
-      <div class="hero-actions">
-        <a href="#projects" class="btn-primary"><span>Bekijk mijn werk</span></a>
-        <a href="#contact" class="btn-outline">Contact opnemen</a>
+      <!-- Het logo is ook de schakelaar. Toetsenbord en screenreader gebruiken die in het menu. -->
+      <svg class="mark" viewBox="0 0 1000 1000" aria-hidden="true">
+        <g data-set-mode="attack" class="half gold"><path d="M502 8 732 144 733 276 499 140 386 208 387 254 811 498 811 192 925 259 926 744 811 809 812 634 269 320 266 147Z"/></g>
+        <g data-set-mode="defense" class="half ink"><path d="M191 192 191 364 734 678 734 857 499 992 264 856 269 621 388 688 388 793 498 857 613 792 614 745 192 500 192 811 75 744 78 258Z"/></g>
+      </svg>
+    </section>
+
+    <section class="band panel" id="traineeship">
+      <div class="wrap">
+        <h2>Waar ik nu werk</h2>
+        <div class="now">
+          <article>
+            <h3>SIVON</h3>
+            <p class="org">Mijn opdracht, tot en met maart 2027</p>
+            <p>Via Breinstein werk ik als Young Professional Cyber Security bij SIVON, de ict-coöperatie van schoolbesturen. Ik zit in het programma Digitaal Veilig Onderwijs.</p>
+            <ul>
+              <li>Ik help schoolbesturen de juiste ondersteuning te vinden bij het Normenkader IBP, de normen voor informatiebeveiliging en privacy in het onderwijs.</li>
+              <li>Ik werk mee aan een startscan, een belscript en de registratie van feedback.</li>
+              <li>Ik sluit aan bij bijeenkomsten voor schoolbesturen.</li>
+              <li>Ik deed een cloud risk assessment op een SaaS-applicatie.</li>
+            </ul>
+          </article>
+          <article>
+            <h3>Breinstein</h3>
+            <p class="org">Mijn traineeship, circa twee jaar vanaf oktober 2026</p>
+            <p>Naast mijn opdracht volg ik het Cyber Security Traineeship, met een opleiding via Antwerp Management School. Binnen Breinstein zelf werk ik mee aan ISO 27001.</p>
+            <ul>
+              <li>Ik houd me bezig met kwetsbaarhedenbeheer (maatregel A.8.8).</li>
+              <li>Ik help bij de scan rond veilig ontwikkelen.</li>
+              <li>Ik adviseer hoe je een interne AI-toepassing kunt inzetten binnen ISO 27001 en de AVG.</li>
+            </ul>
+          </article>
+        </div>
       </div>
-    </div>
+    </section>
 
-    <div class="hero-stats">
-      <div class="hero-stat">
-        <div class="hero-stat-n">CPTS</div>
-        <div class="hero-stat-l">HTB · in progress</div>
+    <section class="band" id="projects">
+      <div class="wrap">
+        <h2>Werk</h2>
+
+        <article class="case">
+          <div class="case-text">
+            <h3>Fraude opsporen op Telegram</h3>
+            <p class="org">Voor Zolder BV, tijdens mijn studie</p>
+            <p>Een bot die zelfstandig Telegram-kanalen en groepen joint en meeleest met berichten over fraude.</p>
+            <p class="side" data-side="attack"><b>Aanval.</b> In die groepen delen fraudeurs phishing-methoden en aanvalstechnieken met elkaar. Wie meeleest, ziet hoe ze te werk gaan.</p>
+          <p class="side" data-side="defense"><b>Verdediging.</b> De bot rapporteert gestructureerd wat hij vindt. Zo krijgen organisaties als banken en grote retailers zicht op technieken die hen kunnen raken.</p>
+            <p class="tech">Python, Docker, Telegram API, OSINT</p>
+          </div>
+          <ol class="flow">
+            <li><b>Joinen</b><span>De bot gaat zelf kanalen en groepen in</span></li>
+            <li><b>Meelezen</b><span>Nieuwe berichten worden gevolgd</span></li>
+            <li><b>Herkennen</b><span>Frauduleuze inhoud en phishing-methoden eruit</span></li>
+            <li><b>Rapporteren</b><span>Gestructureerd, klaar voor analyse</span></li>
+          </ol>
+        </article>
+
+        <article class="case flip">
+          <div class="case-text">
+            <h3>Een database die blijft draaien</h3>
+            <p class="org">Afstudeerstage bij Holding the Drones</p>
+            <p>Drones die realtime met elkaar communiceren, kunnen niet wachten op een server die eruit ligt.</p>
+            <p class="side" data-side="attack"><b>Aanval.</b> Met één databaseserver is die ene server platleggen genoeg. Probeer het hier maar: haal een node neer en kijk wat er gebeurt.</p>
+          <p class="side" data-side="defense"><b>Verdediging.</b> Een MariaDB Galera Cluster houdt de data op elke node gelijk en MaxScale leidt verkeer om bij uitval. TLS, toegangsbeheer en monitoring zitten in het ontwerp.</p>
+            <p>Opgeleverd als werkend proof of concept, met securityrapport en aanbevelingen.</p>
+            <p class="tech">MariaDB Galera, MaxScale, Docker, TLS, Linux, Bash, Python</p>
+          </div>
+          <div class="demo" id="demo">
+            <svg viewBox="0 0 480 506" role="img" aria-label="Schema: drones sturen verkeer via MaxScale naar drie databasenodes"></svg>
+            <div class="demo-btns"></div>
+            <p class="demo-status" aria-live="polite"></p>
+            <p class="demo-note">Vereenvoudigde demo met drie nodes.</p>
+          </div>
+        </article>
+
+        <div class="more">
+          <article>
+            <h3>Insecten herkennen voor Naturalis</h3>
+            <p>Computer vision-model dat insectensoorten herkent op foto's, als hulp bij biodiversiteitsonderzoek. Eindproject van de minor Applied AI.</p>
+            <p class="tech">Python, TensorFlow</p>
+          </article>
+          <article>
+            <h3>Clubsite v.v. Kwiek '78</h3>
+            <p>De oude clubsite compleet vervangen, met mijn bureau Brand-On. Staat live op <a href="https://kwiek78.nl" target="_blank" rel="noopener">kwiek78.nl</a>.</p>
+            <p class="tech">Cloudflare Pages, SEO, structured data</p>
+          </article>
+          <article>
+            <h3>Netwerkscanners vergeleken</h3>
+            <p>Onderzoek bij Technoberg naar prestaties, functies en bruikbaarheid van scansoftware in een professionele omgeving.</p>
+            <p class="tech">Nmap, SolarWinds, Advanced IP Scanner</p>
+          </article>
+          <article>
+            <h3>Azure-omgevingen beveiligen</h3>
+            <p>Een themasemester lang cloudomgevingen ontworpen en beheerd, met de nadruk op beveiliging en toegangsbeheer.</p>
+            <p class="tech">Microsoft Azure, IAM</p>
+          </article>
+        </div>
       </div>
-      <div class="hero-stat">
-        <div class="hero-stat-n">CJCA</div>
-        <div class="hero-stat-l">HTB · dec 2026</div>
+    </section>
+
+    <section class="band panel" id="skills">
+      <div class="wrap">
+        <h2>Skills</h2>
+        <div class="kit">
+          <div class="kit-side" data-kit="attack">
+            <h3>Aanval</h3>
+            <dl>
+              <dt>Active Directory</dt><dd>Kerberos-aanvallen, Pass the Ticket, Pass the Certificate, DCSync</dd>
+              <dt>Netwerk</dt><dd>Nmap, Metasploit, pivoting en tunneling, SMB en MSSQL</dd>
+              <dt>Web</dt><dd>Burp Suite, OWASP ZAP</dd>
+              <dt>Wachtwoorden</dt><dd>Password attacks, John the Ripper</dd>
+            </dl>
+            <p class="kit-note">Opgedaan in labs van Hack The Box en bij CTF-events.</p>
+          </div>
+          <div class="kit-side" data-kit="defense">
+            <h3>Verdediging</h3>
+            <dl>
+              <dt>Kwetsbaarheden</dt><dd>Kwetsbaarhedenbeheer volgens ISO 27001</dd>
+              <dt>Monitoring</dt><dd>SOC-analyse, Splunk, Wireshark</dd>
+              <dt>Cloud en infra</dt><dd>Azure, Windows Server, VMware, netwerk- en databasebeveiliging</dd>
+              <dt>Kaders</dt><dd>ISO 27001/27002, Normenkader IBP, NIS2, DORA, NIST, AVG</dd>
+              <dt>Risico</dt><dd>Cloud risk assessments, rapporteren in gewone taal</dd>
+            </dl>
+          </div>
+        </div>
+        <p class="both"><b>Voor allebei:</b> Python, Bash, PowerShell, SQL, Linux, Docker en Git.</p>
       </div>
-      <div class="hero-stat">
-        <div class="hero-stat-n">∞</div>
-        <div class="hero-stat-l">Leergierigheid</div>
+    </section>
+
+    <section class="band" id="timeline">
+      <div class="wrap">
+        <h2>Ervaring en opleiding</h2>
+        <ol class="jobs">
+        <li>
+          <span class="when">aug 2026 - mrt 2027</span>
+          <div>
+            <h3>Young Professional Cyber Security</h3>
+            <p class="org">SIVON, via Breinstein</p>
+            <p>Schoolbesturen op weg helpen met het Normenkader IBP, binnen het programma Digitaal Veilig Onderwijs.</p>
+          </div>
+        </li>
+        <li>
+          <span class="when">2026 - heden</span>
+          <div>
+            <h3>Co-founder</h3>
+            <p class="org"><a href="https://brand-on.org" target="_blank" rel="noopener">Brand-On</a></p>
+            <p>Webdesignbureau voor het MKB in Noord-Holland. Ik bouw en host websites en regel de vindbaarheid.</p>
+          </div>
+        </li>
+        <li>
+          <span class="when">mei 2023 - jun 2026</span>
+          <div>
+            <h3>Freelance computerhulp</h3>
+            <p class="org">Fiksi</p>
+            <p>Mensen thuis geholpen met computers, netwerken en online veiligheid, vaak ouderen. Daar heb ik geleerd techniek simpel uit te leggen.</p>
+          </div>
+        </li>
+        <li>
+          <span class="when">feb 2025 - jul 2025</span>
+          <div>
+            <h3>Afstudeerstage</h3>
+            <p class="org">Holding the Drones</p>
+            <p>Database-architectuur voor realtime dronecommunicatie, van ontwerp tot proof of concept.</p>
+          </div>
+        </li>
+        <li>
+          <span class="when">feb 2023 - sep 2023</span>
+          <div>
+            <h3>IT-medewerker</h3>
+            <p class="org">Technoberg</p>
+            <p>Eerste- en tweedelijns support, netwerkapparatuur van FortiGate, Cisco en UniFi, serveronderhoud en back-ups via Veeam.</p>
+          </div>
+        </li>
+        <li>
+          <span class="when">sep 2021 - jul 2025</span>
+          <div>
+            <h3>HBO-ICT Cybersecurity</h3>
+            <p class="org">Hogeschool van Amsterdam</p>
+            <p>Netwerkbeveiliging, ethical hacking en cloud, met een minor in Applied AI.</p>
+          </div>
+        </li>
+        <li>
+          <span class="when">2016 - 2021</span>
+          <div>
+            <h3>HAVO met informatica</h3>
+            <p class="org">Middelbare school</p>
+            <p>Hier maakte ik mijn eerste game in Unity. Daarmee begon het.</p>
+          </div>
+        </li>
+        </ol>
       </div>
-    </div>
+    </section>
 
-    <div class="hero-scroll">
-      <div class="hero-scroll-bar"></div>
-      <span class="hero-scroll-lbl">scroll</span>
-    </div>
-  </section>
+    <section class="band panel" id="certs">
+      <div class="wrap">
+        <h2>Certificaten</h2>
+        <div class="certs">
+          <article class="cert big">
+            <h3>CJCA</h3>
+            <p class="org">Certified Junior Cyber Analyst, Hack The Box</p>
+            <p><b>Examen ingeleverd op 21 december 2026.</b> Ik wacht op de uitslag.</p>
+          </article>
+          <article class="cert big">
+            <h3>CPTS</h3>
+            <p class="org">Certified Penetration Testing Specialist, Hack The Box</p>
+            <p><b>Ongeveer halverwege.</b> Mijn aantekeningen staan open voor iedereen in de <a href="cpts.html">CPTS-kennisbank</a>.</p>
+          </article>
+          <p class="planned">Via mijn traineeship ga ik ook voor <b>CISM</b>, Certified Information Security Manager van ISACA.</p>
+        </div>
+      </div>
+    </section>
 
-  <!-- ░░ TICKER ░░ -->
-  <div class="ticker-wrap" aria-hidden="true">
-    <div class="ticker-belt">
-      <span class="ticker-item">Kali Linux</span>
-      <span class="ticker-item">Burp Suite</span>
-      <span class="ticker-item">Active Directory</span>
-      <span class="ticker-item">Metasploit</span>
-      <span class="ticker-item">Nmap</span>
-      <span class="ticker-item">Wireshark</span>
-      <span class="ticker-item">Splunk</span>
-      <span class="ticker-item">OWASP ZAP</span>
-      <span class="ticker-item">Penetration Testing</span>
-      <span class="ticker-item">Python</span>
-      <span class="ticker-item">Linux</span>
-      <span class="ticker-item">Hack The Box</span>
-      <span class="ticker-item">Red/Blue team labs (HTB, CTF)</span>
-      <span class="ticker-item">Azure</span>
-      <span class="ticker-item">Docker</span>
-      <span class="ticker-item">ISO 27001</span>
-      <span class="ticker-item">NIS2 &amp; DORA</span>
-      <span class="ticker-item">Kali Linux</span>
-      <span class="ticker-item">Burp Suite</span>
-      <span class="ticker-item">Active Directory</span>
-      <span class="ticker-item">Metasploit</span>
-      <span class="ticker-item">Nmap</span>
-      <span class="ticker-item">Wireshark</span>
-      <span class="ticker-item">Splunk</span>
-      <span class="ticker-item">OWASP ZAP</span>
-      <span class="ticker-item">Penetration Testing</span>
-      <span class="ticker-item">Python</span>
-      <span class="ticker-item">Linux</span>
-      <span class="ticker-item">Hack The Box</span>
-      <span class="ticker-item">Red/Blue team labs (HTB, CTF)</span>
-      <span class="ticker-item">Azure</span>
-      <span class="ticker-item">Docker</span>
-      <span class="ticker-item">ISO 27001</span>
-      <span class="ticker-item">NIS2 &amp; DORA</span>
-    </div>
-  </div>
-
-  <!-- ░░ ABOUT ░░ -->
-  <section class="sec" id="about">
-    <div class="sec-in">
-      <div class="sec-lbl rv"><span class="sec-lbl-num">01 /</span>&nbsp;Over mij</div>
-      <h2 class="sec-title rv" data-d="1">Een profiel.<br><em>Méér dan een CV.</em></h2>
-
-      <div class="about-grid">
+    <section class="band" id="about">
+      <div class="wrap about">
         <div>
-          <p class="about-intro rv" data-d="2">
-            Ik ben <strong>Senna Hogendoorn</strong> en afgestudeerd in
-            <em>HBO-ICT Cybersecurity</em> aan de Hogeschool van Amsterdam.
-          </p>
-          <p class="about-body rv" data-d="3">
-            Ik werk nu als Young Professional Cyber Security bij SIVON en wil doorgroeien
-            naar een rol als SOC-analist of pentester.
-          </p>
-          <p class="about-body rv" data-d="3">
-            Mijn passie voor security is niet alleen theoretisch, het zit in alles wat ik doe.
-            Van actief trainen op Hack The Box en deelnemen aan CTF-events tot het werken aan
-            mijn CPTS-certificering: ik sta nooit stil. Tijdens mijn afstudeerstage bij
-            Holding the Drones ontwierp ik een robuuste databasearchitectuur voor
-            real-time dronecommunicatie waarbij beschikbaarheid én beveiliging hand in hand gingen.
-          </p>
-          <p class="about-body rv" data-d="4">
-            Ik werk kalm, gestructureerd en blijf helder onder druk. Technische complexiteit
-            vertaal ik naar begrijpelijke taal, een vaardigheid verfijnd door jaren freelance
-            computerhulp aan particulieren. Via Breinstein volg ik sinds oktober 2026 het
-            Cyber Security Traineeship, naast mijn detachering bij SIVON, met een post-master
-            aan Antwerp Management School.
-          </p>
-          <div class="tags rv" data-d="5">
-            <span class="tag">Analytisch</span>
-            <span class="tag">Sociaal vaardig</span>
-            <span class="tag">Zorgvuldig</span>
-            <span class="tag">Veerkrachtig</span>
-            <span class="tag">Aanpassingsvermogen</span>
-            <span class="tag">Leiderschapspotentieel</span>
-          </div>
+          <h2>Over mij</h2>
+          <canvas id="character" class="face" width="240" height="300" role="img" aria-label="Senna als poppetje uit een oude 3D-game, opgebouwd uit gekleurde vlakken"></canvas>
         </div>
-
-        <div class="orb-outer rv-r" data-d="2">
-          <div class="about-vis">
-            <div class="orb-wrap orb-wrap--1"><div class="orb"></div></div>
-            <div class="orb-wrap orb-wrap--2"><div class="orb"></div></div>
-            <div class="orb-wrap orb-wrap--3"><div class="orb"></div></div>
-            <div class="orb-center">
-              <img src="logo_goat_2.png" alt="SH logo" class="orb-logo">
-              <span class="orb-city">Purmerend</span>
-            </div>
-          </div>
-          <div class="orb-legend">
-            <span class="orb-lbl orb-lbl--gold">Offensive</span>
-            <span class="orb-lbl orb-lbl--ice">SIVON</span>
-            <span class="orb-lbl orb-lbl--champagne">Breinstein</span>
-          </div>
+        <div>
+          <p class="big-p">Ik kom uit Purmerend, werk rustig en gestructureerd, en wil altijd weten hoe iets in elkaar zit.</p>
+          <p>Wat ik leuk vind aan security is dat je twee keer naar hetzelfde systeem kijkt. Eerst: hoe kom ik erin? Daarna: hoe had iemand me kunnen tegenhouden? Die tweede vraag maakt je beter in de eerste, en andersom.</p>
+          <p>Buiten werk ben ik van voetbal, Formule 1, darten, Pokémonkaarten, Marvel en GTA 6. Een paar daarvan zitten verstopt op deze site.</p>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ░░ SKILLS ░░ -->
-  <section class="sec alt" id="skills">
-    <div class="sec-in">
-      <div class="sec-lbl rv"><span class="sec-lbl-num">02 /</span>&nbsp;Skills &amp; Expertise</div>
-      <h2 class="sec-title rv" data-d="1">Technologieën<br><em>&amp; Tooling</em></h2>
-
-      <div class="skills-grid">
-        <div class="radar-wrap rv-l" data-d="2">
-          <div class="radar-label">// threat assessment radar</div>
-          <canvas id="radar"></canvas>
-          <div class="radar-key">
-            <div class="radar-key-item">
-              <div class="radar-key-dot" style="background:#d49f1e"></div>Offensief
-            </div>
-            <div class="radar-key-item">
-              <div class="radar-key-dot" style="background:#4e90b0"></div>Defensief
-            </div>
-            <div class="radar-key-item">
-              <div class="radar-key-dot" style="background:#e2d8b8"></div>Systemen
-            </div>
-            <div class="radar-key-item">
-              <div class="radar-key-dot" style="background:#3ab57a"></div>Frameworks
-            </div>
-          </div>
-        </div>
-
-        <div class="skill-cols rv-r" data-d="2">
-          <div>
-            <div class="skill-cat-name">Security Tools</div>
-            <div class="stags">
-              <span class="stag hi">Kali Linux</span>
-              <span class="stag hi">Burp Suite</span>
-              <span class="stag hi">Metasploit</span>
-              <span class="stag hi">Nmap</span>
-              <span class="stag hi">Wireshark</span>
-              <span class="stag">Splunk</span>
-              <span class="stag">OWASP ZAP</span>
-              <span class="stag">John the Ripper</span>
-            </div>
-          </div>
-          <div>
-            <div class="skill-cat-name">Lab-ervaring</div>
-            <div class="stags">
-              <span class="stag hi">AD attacks: Kerberos, Pass the Ticket, Pass the Certificate, DCSync</span>
-              <span class="stag hi">Pivoting &amp; tunneling</span>
-              <span class="stag">SMB/MSSQL exploitation</span>
-              <span class="stag">Password attacks</span>
-              <span class="stag">Web app pentesting (Burp Suite, OWASP ZAP)</span>
-            </div>
-          </div>
-          <div>
-            <div class="skill-cat-name">Specialisaties</div>
-            <div class="stags">
-              <span class="stag hi">Pen Testing</span>
-              <span class="stag hi">SOC-analyse</span>
-              <span class="stag">Red/Blue team labs (HTB, CTF)</span>
-              <span class="stag">Netwerk Security</span>
-              <span class="stag">Database Security</span>
-              <span class="stag">Cryptografie</span>
-            </div>
-          </div>
-          <div>
-            <div class="skill-cat-name">Programmeren &amp; Scripting</div>
-            <div class="stags">
-              <span class="stag hi">Python</span>
-              <span class="stag hi">Bash</span>
-              <span class="stag">PowerShell</span>
-              <span class="stag">SQL</span>
-              <span class="stag">HTML / CSS / JS</span>
-            </div>
-          </div>
-          <div>
-            <div class="skill-cat-name">Infrastructuur &amp; Cloud</div>
-            <div class="stags">
-              <span class="stag hi">Linux</span>
-              <span class="stag hi">Docker</span>
-              <span class="stag hi">Azure</span>
-              <span class="stag">VMware</span>
-              <span class="stag">VirtualBox</span>
-              <span class="stag">Windows Server</span>
-              <span class="stag">Git</span>
-            </div>
-          </div>
-          <div>
-            <div class="skill-cat-name">Frameworks &amp; Compliance</div>
-            <div class="stags">
-              <span class="stag">ISO 27001/27002</span>
-              <span class="stag">Normenkader IBP</span>
-              <span class="stag">NIS2</span>
-              <span class="stag">DORA</span>
-              <span class="stag">NIST</span>
-              <span class="stag">GDPR</span>
-              <span class="stag">Scrum / Agile</span>
-            </div>
-          </div>
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <h2>Contact</h2>
+        <p>Een vraag, een opdracht of gewoon sparren over security? Mail me gerust.</p>
+        <a class="mail" href="mailto:sennahogendoorn2005@gmail.com">sennahogendoorn2005<wbr>@gmail.com</a>
+        <div class="actions">
+          <button class="btn" id="copyMail">Kopieer adres</button>
+          <a class="btn ghost" href="https://www.linkedin.com/in/sennahogendoornlink/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn ghost" href="https://profile.hackthebox.com/profile/019d29ae-5b01-71c9-a871-9aa5c2992500" target="_blank" rel="noopener">Hack The Box</a>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <!-- ░░ TIMELINE ░░ -->
-  <section class="sec" id="timeline">
-    <div class="sec-in">
-      <div class="sec-lbl rv"><span class="sec-lbl-num">03 /</span>&nbsp;Werkervaring &amp; Opleiding</div>
-      <h2 class="sec-title rv" data-d="1">Pad naar<br><em>Expertise</em></h2>
-
-      <div class="tl">
-        <div class="tl-line"></div>
-
-        <!-- 1: odd = LEFT: SIVON (huidige baan) -->
-        <div class="tl-row rv-l" data-d="1">
-          <div class="tl-dot"></div>
-          <div class="tl-card">
-            <div class="tl-type">Werkervaring</div>
-            <div class="tl-title">Young Professional Cyber Security</div>
-            <div class="tl-org">SIVON · via Breinstein</div>
-            <div class="tl-meta"><span class="tl-date">aug 2026 - heden</span></div>
-            <ul class="tl-body">
-              <li>Binnen het programma Digitaal Veilig Onderwijs (DVO) breng ik in kaart waar schoolbesturen staan op het Normenkader IBP en verwijs ik ze naar passende ondersteuning</li>
-              <li>Belscript en registratieproces (Microsoft Forms/Excel) ontwikkeld om feedback en signalen centraal vast te leggen</li>
-              <li>Cloud risk assessment op een SaaS-applicatie</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- 2: even = RIGHT: Traineeship -->
-        <div class="tl-row rv-r" data-d="1">
-          <div class="tl-dot edu"></div>
-          <div class="tl-card edu">
-            <div class="tl-type edu">Traineeship</div>
-            <div class="tl-title">Cyber Security Traineeship</div>
-            <div class="tl-org">Breinstein · Antwerp Management School</div>
-            <div class="tl-meta"><span class="tl-date">okt 2026 - heden</span></div>
-            <ul class="tl-body">
-              <li>Traineeship via Breinstein, gecombineerd met mijn detachering bij SIVON</li>
-              <li>Post-master aan Antwerp Management School</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- 3: odd = LEFT: Brand-On -->
-        <div class="tl-row rv-l" data-d="2">
-          <div class="tl-dot"></div>
-          <div class="tl-card">
-            <div class="tl-type">Ondernemer</div>
-            <div class="tl-title">Co-founder</div>
-            <div class="tl-org"><a href="https://brand-on.org" target="_blank" rel="noopener">Brand-On</a></div>
-            <div class="tl-meta"><span class="tl-date">2026 - heden</span></div>
-            <ul class="tl-body">
-              <li>Webdesignbureau voor MKB in Noord-Holland</li>
-              <li>Websites bouwen, hosting op Cloudflare</li>
-              <li>SEO en structured data</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- 4: even = RIGHT: CPTS -->
-        <div class="tl-row rv-r" data-d="2">
-          <div class="tl-dot edu"></div>
-          <div class="tl-card edu">
-            <div class="tl-type edu">Certificering</div>
-            <div class="tl-title">CPTS: Certified Penetration Testing Specialist</div>
-            <div class="tl-org">Hack The Box Academy</div>
-            <div class="tl-meta"><span class="tl-date">dec 2025 - heden</span></div>
-            <ul class="tl-body">
-              <li>Pen testing op netwerk, web en Active Directory</li>
-              <li>Reconnaissance, exploitatie, privilege escalation, post-exploitation</li>
-              <li>Realistische labomgevingen; systematisch rapporteren van kwetsbaarheden</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- 5: odd = LEFT: Afstudeerstage -->
-        <div class="tl-row rv-l" data-d="3">
-          <div class="tl-dot"></div>
-          <div class="tl-card">
-            <div class="tl-type">Afstudeerstage</div>
-            <div class="tl-title">Security Database Architectuur</div>
-            <div class="tl-org">Holding the Drones</div>
-            <div class="tl-meta"><span class="tl-date">feb 2025 - jul 2025</span></div>
-            <ul class="tl-body">
-              <li>Resiliente database-architectuur voor real-time dronecommunicatie</li>
-              <li>MariaDB Galera Cluster, MaxScale loadbalancing, automatische failover</li>
-              <li>Volledig proof-of-concept inclusief securityrapport en aanbevelingen</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- 6: even = RIGHT: Freelance Fiksi -->
-        <div class="tl-row rv-r" data-d="3">
-          <div class="tl-dot"></div>
-          <div class="tl-card">
-            <div class="tl-type">Freelance</div>
-            <div class="tl-title">Freelance Computer Hulp</div>
-            <div class="tl-org">Fiksi</div>
-            <div class="tl-meta"><span class="tl-date">mei 2023 - jun 2026</span></div>
-            <ul class="tl-body">
-              <li>IT-support voor particulieren bij computer-, netwerk- en printerproblemen</li>
-              <li>Advies over online veiligheid, phishing-bewustzijn en wachtwoordbeleid</li>
-              <li>Verbetering van digitale zelfredzaamheid, met name bij ouderen</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- 7: odd = LEFT: Technoberg -->
-        <div class="tl-row rv-l" data-d="4">
-          <div class="tl-dot"></div>
-          <div class="tl-card">
-            <div class="tl-type">Werkervaring</div>
-            <div class="tl-title">IT Medewerker</div>
-            <div class="tl-org">Technoberg</div>
-            <div class="tl-meta"><span class="tl-date">feb 2023 - sep 2023</span></div>
-            <ul class="tl-body">
-              <li>Eerste- en tweedelijns support; netwerkapparatuur configureren (FortiGate, Cisco, UniFi)</li>
-              <li>Serveronderhoud en back-upmonitoring via Veeam</li>
-              <li>Vergelijkend onderzoek netwerkscan software: Nmap, SolarWinds, Advanced IP Scanner</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- 8: even = RIGHT: HBO -->
-        <div class="tl-row rv-r" data-d="4">
-          <div class="tl-dot edu"></div>
-          <div class="tl-card edu">
-            <div class="tl-type edu">Opleiding</div>
-            <div class="tl-title">HBO-ICT Cybersecurity</div>
-            <div class="tl-org">Hogeschool van Amsterdam</div>
-            <div class="tl-meta"><span class="tl-date">sep 2021 - jul 2025</span></div>
-            <ul class="tl-body">
-              <li>Netwerkbeveiliging, ethical hacking &amp; penetration testing</li>
-              <li>Cloud (Azure), AI/ML minor, Scrum/Agile projecten</li>
-              <li>ISO 27001, NIS2 en informatiebeveiliging</li>
-              <li>Afstudeerstage: database-architectuur voor drones</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- 9: odd = LEFT: HAVO (where it all began) -->
-        <div class="tl-row rv-l" data-d="5">
-          <div class="tl-dot edu"></div>
-          <div class="tl-card edu">
-            <div class="tl-type edu">Opleiding</div>
-            <div class="tl-title">HAVO: Informatica</div>
-            <div class="tl-org">Middelbare school</div>
-            <div class="tl-meta"><span class="tl-date">2016 - 2021</span></div>
-            <ul class="tl-body">
-              <li>Eerste kennismaking met programmeren en ICT via het vak Informatica</li>
-              <li>Maakte mijn eerste game met Unity, het vonkje dat alles in gang zette</li>
-              <li>Interesse in cybersecurity en IT groeide hier en werd de drijfveer voor mijn verdere opleiding</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ░░ PROJECTS ░░ -->
-  <section class="sec alt" id="projects">
-    <div class="sec-in">
-      <div class="sec-lbl rv"><span class="sec-lbl-num">04 /</span>&nbsp;Projecten</div>
-      <h2 class="sec-title rv" data-d="1">Werk dat<br><em>telt.</em></h2>
-
-      <div class="proj-grid">
-        <div class="proj-card wide rv" data-d="1">
-          <div class="proj-num">
-            <span>PROJECT 01</span>
-            <span class="proj-badge">Afstudeerstage</span>
-          </div>
-          <div class="proj-title">Resiliente Database-architectuur voor Grootschalige Drone-inzet</div>
-          <div class="proj-desc">
-          Ontwerp en implementatie van een high availability databasesysteem voor realtime dronecommunicatie
-          bij Holding the Drones. Gebruik van een MariaDB Galera Cluster voor synchrone replicatie en MaxScale 
-          als intelligente load balancer met automatische failover clustering. Cybersecurityprincipes zoals TLS encryptie, 
-          toegangsbeheer en monitoring zijn structureel ingebouwd. Resultaat is een volledig proof of concept met een securityrapport.
-          </div>
-          <div class="proj-tech">
-            <span class="tech">MariaDB Galera</span>
-            <span class="tech">MaxScale</span>
-            <span class="tech">Docker</span>
-            <span class="tech">TLS/SSL</span>
-            <span class="tech">Linux</span>
-            <span class="tech">Bash</span>
-            <span class="tech">Python</span>
-          </div>
-        </div>
-
-        <div class="proj-card rv" data-d="2">
-          <div class="proj-num">
-            <span>PROJECT 02</span>
-            <span class="proj-badge">Brand-On</span>
-          </div>
-          <div class="proj-title">Website v.v. Kwiek '78</div>
-          <div class="proj-desc">
-            Complete vervanging van de clubsite van v.v. Kwiek '78. Live op Cloudflare Pages.
-            <a href="https://kwiek78.nl" target="_blank" rel="noopener" class="proj-link">kwiek78.nl</a>
-          </div>
-          <div class="proj-tech">
-            <span class="tech">Cloudflare Pages</span>
-            <span class="tech">SEO</span>
-            <span class="tech">Structured data</span>
-          </div>
-        </div>
-
-        <div class="proj-card rv" data-d="2">
-          <div class="proj-num">
-            <span>PROJECT 03</span>
-            <span class="proj-badge">Onderzoek</span>
-          </div>
-          <div class="proj-title">Vergelijkend Netwerkscan Onderzoek</div>
-          <div class="proj-desc">
-            Uitgebreid vergelijkend onderzoek naar netwerkscan software bij Technoberg.
-            Tools beoordeeld op prestaties, functies en bruikbaarheid voor professionele omgevingen.
-          </div>
-          <div class="proj-tech">
-            <span class="tech">Nmap</span>
-            <span class="tech">SolarWinds</span>
-            <span class="tech">Advanced IP Scanner</span>
-          </div>
-        </div>
-
-        <div class="proj-card rv" data-d="2">
-          <div class="proj-num">
-            <span>PROJECT 04</span>
-            <span class="proj-badge">Certificering</span>
-          </div>
-          <div class="proj-title">CPTS Training &amp; CTF-events</div>
-          <div class="proj-desc">
-            Actieve training op Hack The Box richting CPTS-certificering. Deelname aan CTF-events
-            om offensieve vaardigheden te scherpen in realistische aanvalsscenario's.
-          </div>
-          <div class="proj-tech">
-            <span class="tech">Metasploit</span>
-            <span class="tech">Burp Suite</span>
-            <span class="tech">Active Directory</span>
-            <span class="tech">Python</span>
-          </div>
-        </div>
-
-        <div class="proj-card rv" data-d="3">
-          <div class="proj-num">
-            <span>PROJECT 05</span>
-            <span class="proj-badge">AI Minor</span>
-          </div>
-          <div class="proj-title">Computer Vision: Insectenherkenning voor Naturalis</div>
-          <div class="proj-desc">
-            Eindproject van de minor Applied Artificial Intelligence, uitgevoerd in opdracht
-            van Naturalis Biodiversity Center. Ontwikkeld en getraind een computer vision model
-            dat insectensoorten automatisch herkent op basis van foto's, bedoeld als hulpmiddel
-            voor biodiversiteitsonderzoek.
-          </div>
-          <div class="proj-tech">
-            <span class="tech">Python</span>
-            <span class="tech">Computer Vision</span>
-            <span class="tech">TensorFlow</span>
-            <span class="tech">Data-analyse</span>
-          </div>
-        </div>
-
-        <div class="proj-card rv" data-d="3">
-          <div class="proj-num">
-            <span>PROJECT 06</span>
-            <span class="proj-badge">Cloud</span>
-          </div>
-          <div class="proj-title">Azure Cloud Security &amp; Architecture</div>
-          <div class="proj-desc">
-            Themasemester cloud solutions. Azure-omgevingen ontwerpen en beheren
-            met focus op cloudbeveiliging, IAM en deployment.
-          </div>
-          <div class="proj-tech">
-            <span class="tech">Microsoft Azure</span>
-            <span class="tech">IAM</span>
-            <span class="tech">Cloud Security</span>
-          </div>
-        </div>
-
-        <div class="proj-card wide rv" data-d="4">
-          <div class="proj-num">
-            <span>PROJECT 07</span>
-            <span class="proj-badge">OSINT / Security</span>
-          </div>
-          <div class="proj-title">Telegram Fraud Intelligence Bot</div>
-          <div class="proj-desc">
-            Richtingspecifiek semester, gebouwd voor Zolder BV. Een geautomatiseerde bot
-            die zelfstandig Telegram-kanalen en -groepen joint en monitort op berichten
-            met frauduleuze inhoud. Detecteert gedeelde aanvalstechnieken en phishing-methoden
-            die impact kunnen hebben op organisaties zoals banken en grote retailers.
-            Resultaten worden gestructureerd gerapporteerd voor verdere analyse.
-          </div>
-          <div class="proj-tech">
-            <span class="tech">Python</span>
-            <span class="tech">Docker</span>
-            <span class="tech">Telegram API</span>
-            <span class="tech">OSINT</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ░░ TRAINEESHIP · WOW ░░ -->
-  <section id="traineeship">
-    <div class="t-glow"></div>
-    <div class="t-deco-h" aria-hidden="true"></div>
-    <div class="t-deco-v" aria-hidden="true"></div>
-
-    <div class="t-lbl rv">// Breinstein Cyber Security Traineeship</div>
-    <div class="t-big rv" data-d="1">
-      <span class="l1">Cyber</span>
-      <span class="l2">Security</span>
-      <span class="l3">Traineeship</span>
-    </div>
-    <div class="t-partner rv" data-d="1">
-      Breinstein &nbsp;·&nbsp; SIVON &nbsp;·&nbsp; Antwerp Management School &nbsp;·&nbsp; start oktober 2026
-    </div>
-    <p class="t-desc rv" data-d="2">
-      Sinds oktober 2026 volg ik het Cyber Security Traineeship via Breinstein. Het traineeship loopt
-      samen met mijn detachering bij SIVON, waar ik fulltime werk als Young Professional Cyber Security.
-      Daarnaast volg ik een post-master aan Antwerp Management School.
-    </p>
-    <div class="t-modules rv" data-d="3">
-      <span class="t-mod">Cyber &amp; IT Risk Management</span>
-      <span class="t-mod">GDPR &amp; Privacy</span>
-      <span class="t-mod">NIS2 &amp; DORA</span>
-      <span class="t-mod">Security Architectuur</span>
-      <span class="t-mod">ISO 27001 / ISMS / NIST</span>
-      <span class="t-mod">Identity &amp; Access Management</span>
-      <span class="t-mod">Stakeholdermanagement</span>
-      <span class="t-mod">Crisissimulaties</span>
-      <span class="t-mod">Business Continuity</span>
-      <span class="t-mod">Scrum / Agile</span>
-      <span class="t-mod">AI in Security</span>
-      <span class="t-mod">Leiderschap</span>
-      <span class="t-mod">Weerstand &amp; Overtuigen</span>
-    </div>
-  </section>
-
-  <!-- ░░ CERTIFICATIONS ░░ -->
-  <section class="sec" id="certs">
-    <div class="sec-in">
-      <div class="sec-lbl rv"><span class="sec-lbl-num">05 /</span>&nbsp;Certificeringen</div>
-      <!-- Fixed: was "Credentials in aantocht" -->
-      <h2 class="sec-title rv" data-d="1">Certificeringen<br><em>in aantocht</em></h2>
-
-      <div class="certs-grid">
-        <div class="cert-card htb rv" data-d="1">
-          <div class="cert-abbr">CJCA</div>
-          <div class="cert-name">Certified Junior Cyber Analyst</div>
-          <div class="cert-issuer">Hack The Box</div>
-          <div class="cert-badge active">Examen dec 2026</div>
-        </div>
-        <div class="cert-card htb rv" data-d="2">
-          <div class="cert-abbr">CPTS</div>
-          <div class="cert-name">Certified Penetration Testing Specialist</div>
-          <div class="cert-issuer">Hack The Box</div>
-          <div class="cert-progress" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" aria-label="CPTS voortgang">
-            <div class="cert-progress-fill" style="width:50%"></div>
-          </div>
-          <div class="cert-badge active">In progress · ±50%</div>
-        </div>
-        <div class="cert-card rv" data-d="3">
-          <div class="cert-abbr">PSM I</div>
-          <div class="cert-name">Professional Scrum Master I</div>
-          <div class="cert-issuer">Scrum.org · via traineeship</div>
-          <div class="cert-badge soon">Gepland via traineeship</div>
-        </div>
-        <div class="cert-card rv" data-d="4">
-          <div class="cert-abbr">CISM</div>
-          <div class="cert-name">Certified Information Security Manager</div>
-          <div class="cert-issuer">ISACA · via traineeship</div>
-          <div class="cert-badge soon">Gepland via traineeship</div>
-        </div>
-        <div class="cert-card rv" data-d="5">
-          <div class="cert-abbr">CRISC</div>
-          <div class="cert-name">Certified in Risk &amp; Information Systems Control</div>
-          <div class="cert-issuer">ISACA · via traineeship</div>
-          <div class="cert-badge soon">Gepland via traineeship</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ░░ CONTACT ░░ -->
-  <section id="contact">
-    <div class="contact-watermark" aria-hidden="true">Contact</div>
-    <div class="contact-body">
-      <div class="sec-lbl rv" style="justify-content:center">
-        <span class="sec-lbl-num">06 /</span>&nbsp;Contact
-      </div>
-      <h2 class="contact-title rv" data-d="1">Laten we<br>samenwerken.</h2>
-      <!-- Fixed: updated copy, no longer looking for stages/school -->
-      <p class="contact-sub rv" data-d="2">
-        Klaar voor de volgende stap in cybersecurity.<br>
-        Open voor uitdagende functies en opdrachten.
-      </p>
-      <div class="contact-links rv" data-d="3">
-        <button class="c-link c-link--email" id="emailBtn" aria-expanded="false">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
-               stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-            <polyline points="22,6 12,13 2,6"/>
-          </svg>
-          <span class="email-lbl">E-mail</span>
-          <span class="email-expanded" aria-hidden="true">
-            <span class="email-sep"></span>
-            <span class="email-addr-text">contact@sennahogendoorn.nl</span>
-            <span class="email-copy-btn" id="emailCopyBtn" role="button" tabindex="0">
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none"
-                   stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-              </svg>
-              <span id="emailCopyTxt">kopieer</span>
-            </span>
-          </span>
-        </button>
-        <a href="https://www.linkedin.com/in/sennahogendoornlink/" target="_blank" rel="noopener" class="c-link">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
-               stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
-            <rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>
-          </svg>
-          <span>LinkedIn</span>
-        </a>
-        <a href="https://profile.hackthebox.com/profile/019d29ae-5b01-71c9-a871-9aa5c2992500" target="_blank" rel="noopener" class="c-link">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-            <path d="m22.5106 6.4566.0008-.0123a.888.888 0 0 0-.2717-.6384c-.0084-.0084-.018-.0155-.0267-.0235-.0186-.0166-.0371-.0333-.0572-.0484-.0193-.0147-.04-.0276-.0607-.0406-.0096-.006-.0182-.0131-.0281-.0188L12.4576.1266a.891.891 0 0 0-.9223.0043L1.933 5.6744c-.0107.0062-.0203.014-.0307.0205-.0073.0047-.015.008-.0223.0128-.007.0047-.013.0106-.02.0155a.8769.8769 0 0 0-.147.1333l-.0026.003a.8872.8872 0 0 0-.2218.5847l.0009.014c-.0002.0088-.0015.0176-.0015.0264v11.0708c0 .3277.1802.6288.469.7836l9.5986 5.5417c.0076.0044.0158.0075.0236.0117a.8754.8754 0 0 0 .166.0687c.0134.004.0266.0083.0401.0117a.8793.8793 0 0 0 .072.0142c.0117.0019.0232.0045.0349.006a.835.835 0 0 0 .2157 0c.0117-.0015.0232-.0041.0348-.006a.9.9 0 0 0 .072-.0142c.0135-.0034.0267-.0077.04-.0117a.895.895 0 0 0 .0646-.0217.9134.9134 0 0 0 .1015-.047c.0078-.0042.016-.0072.0236-.0117l9.5986-5.5417a.8888.8888 0 0 0 .469-.7836V6.4779c0-.0071-.0012-.0142-.0014-.0213zM5.2543 6.0822l6.5367-3.774a.4182.4182 0 0 1 .4182 0l6.5366 3.774a.4182.4182 0 0 1 0 .7243l-6.5367 3.774a.4182.4182 0 0 1-.4182 0l-6.5366-3.774a.4182.4182 0 0 1 0-.7243zm5.6134 14.3449a.4172.4172 0 0 1-.626.3613L3.718 17.0218a.4173.4173 0 0 1-.2086-.3613V9.1279a.4172.4172 0 0 1 .6258-.3613l6.524 3.7666a.4172.4172 0 0 1 .2086.3614v7.5325zm9.623-3.7666a.4173.4173 0 0 1-.2086.3613l-6.5239 3.7666a.4172.4172 0 0 1-.6259-.3613v-7.5325c0-.149.0796-.2868.2087-.3614l6.5239-3.7666a.4172.4172 0 0 1 .6258.3613v7.5326z"/>
-          </svg>
-          <span>Hack The Box</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ░░ FOOTER ░░ -->
-  <footer>
-    <div class="foot-left">
-      <img src="logo_goat_2.png" alt="SH logo" class="foot-logo-img">
-      <div class="foot-copy">© 2026 Senna Hogendoorn · Junior Offensive Security &amp; SOC</div>
-    </div>
-    <div class="foot-status">
-      <div class="status-dot"></div>
-      Klaar voor de volgende stap
-    </div>
-    <p class="foot-bio">
-      Senna Hogendoorn komt uit Purmerend en is Young Professional Cyber Security bij SIVON,
-      via Breinstein. Hij is afgestudeerd in HBO-ICT Cybersecurity aan de Hogeschool van
-      Amsterdam en richt zich op pentesting en SOC-analyse. Op dit moment werkt hij aan zijn
-      CPTS-certificering en doet hij in december 2026 het CJCA-examen.
-    </p>
-    <div class="foot-credit">
-      Website gemaakt door
-      <a href="https://brand-on.org" target="_blank" rel="noopener">brand-on.org</a>
-    </div>
+  <footer class="wrap">
+    <span id="footLogo"><svg class="logo" viewBox="60 0 880 1000" aria-hidden="true"><path class="lg-gold" d="M502 8 732 144 733 276 499 140 386 208 387 254 811 498 811 192 925 259 926 744 811 809 812 634 269 320 266 147Z"/><path class="lg-ink" d="M191 192 191 364 734 678 734 857 499 992 264 856 269 621 388 688 388 793 498 857 613 792 614 745 192 500 192 811 75 744 78 258Z"/></svg></span>
+    <p>© 2026 Senna Hogendoorn, Purmerend</p>
+    <p>Gemaakt door <a href="https://brand-on.org" target="_blank" rel="noopener">Brand-On</a></p>
   </footer>
 
+  <div id="toast" role="status"></div>
+  <script src="js/character.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

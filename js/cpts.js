@@ -1,14 +1,10 @@
 /* ══════════════════════════════════════════════════════════════
-   CPTS KENNISBANK — logica
-   gate · variabelen · render · zoeken · kopiëren
+   CPTS KENNISBANK: logica
+   variabelen · render · zoeken · kopiëren
    ══════════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
 
-  /* SHA-256 van de passphrase. Wijzig via het commando onderaan cpts.html.
-     Let op: dit is 'obscurity', geen echte beveiliging — zie notitie. */
-  const GATE_HASH = 'fd20259ccdab38c9c5057af4aee3365b9b0e21c8889bdd178dfac65e10649cd8';
-  const SESSION_KEY = 'cpts_kb_unlocked';
   const VARS_KEY = 'cpts_kb_vars';
 
   /* ─────────────── helpers ─────────────── */
@@ -18,12 +14,6 @@
   // normaliseer voor zoeken: koppeltekens/underscores/slashes -> spatie, ruis weg.
   // zo vindt "pass the hash" ook "pass-the-hash" en omgekeerd.
   const norm = (s) => s.toLowerCase().replace(/[-_/]+/g, ' ').replace(/\s+/g, ' ').trim();
-
-  async function sha256(str) {
-    if (!(window.crypto && crypto.subtle)) return null; // file:// fallback
-    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
-    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
-  }
 
   /* ─────────────── variabelen ─────────────── */
   let VARS = {};
@@ -115,9 +105,9 @@
   function heroHTML() {
     const nSnip = KB_MODULES.reduce((a, m) => a + m.groups.reduce((b, g) => b + g.items.length, 0), 0);
     const nDone = KB_MODULES.filter(m => m.done).length;
-    return '<div class="kb-hero"><div class="kb-hero-lbl">// persoonlijke kennisbank · Hack The Box CPTS</div>' +
-      '<h1>CPTS <em>Kennisbank</em></h1>' +
-      '<p>Mijn complete naslagwerk voor het CPTS-traject: uitleg, methodiek en kant-en-klare commando\'s per module. Zet je target-waarden in de balk — alles vult zich automatisch in. Zoek met <kbd>/</kbd>, kopieer met één klik, klap groepen in met een klik op de titel.</p>' +
+    return '<div class="kb-hero">' +
+      '<h1>CPTS-kennisbank</h1>' +
+      '<p>Mijn aantekeningen voor het CPTS-traject van Hack The Box, open voor iedereen: uitleg, methodiek en commando\'s per onderwerp. Vul je target in de balk hierboven in en de commando\'s passen zich aan. Zoeken gaat met <kbd>/</kbd>.</p><p>Gebruik dit alleen op systemen waar je toestemming voor hebt.</p>' +
       '<div class="kb-hero-meta"><span><b>' + KB_MODULES.length + '</b> modules</span>' +
       '<span><b>' + nSnip + '</b> snippets</span>' +
       '<span><b>' + nDone + '</b> voltooid</span>' +
@@ -168,19 +158,6 @@
 
     // groepen in/uitklappen
     $$('.kb-group-h').forEach(h => h.addEventListener('click', () => h.parentElement.classList.toggle('collapsed')));
-
-    // kopiëren (event delegation)
-    $('#kbMain').addEventListener('click', e => {
-      const btn = e.target.closest('.kb-copy');
-      if (!btn) return;
-      const raw = btn.parentElement.querySelector('pre').getAttribute('data-raw');
-      navigator.clipboard.writeText(raw).then(() => {
-        btn.classList.add('copied');
-        btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>';
-        toast('Gekopieerd naar klembord');
-        setTimeout(() => { btn.classList.remove('copied'); btn.innerHTML = copyIco; }, 1300);
-      });
-    });
   }
 
   /* ─────────────── zoeken ─────────────── */
@@ -209,6 +186,29 @@
 
   /* ─────────────── globale wiring (buiten build) ─────────────── */
   function wireGlobal() {
+    // hoogte van de plakkende balken doorgeven aan de CSS
+    const bar = $('.kb-top'), vars = $('#kbVars');
+    const measure = () => {
+      const sticky = getComputedStyle(vars).position === 'sticky';
+      const st = document.documentElement.style;
+      st.setProperty('--top-h', bar.offsetHeight + 'px');
+      st.setProperty('--stick-h', bar.offsetHeight + (sticky ? vars.offsetHeight : 0) + 'px');
+    };
+    new ResizeObserver(measure).observe(vars);
+    measure();
+    // kopiëren (event delegation)
+    $('#kbMain').addEventListener('click', e => {
+      const btn = e.target.closest('.kb-copy');
+      if (!btn) return;
+      const raw = btn.parentElement.querySelector('pre').getAttribute('data-raw');
+      navigator.clipboard.writeText(raw).then(() => {
+        btn.classList.add('copied');
+        btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>';
+        toast('Gekopieerd naar klembord');
+        setTimeout(() => { btn.classList.remove('copied'); btn.innerHTML = copyIco; }, 1300);
+      });
+    });
+
     // variabele inputs
     $('#kbVars').addEventListener('input', e => {
       const key = e.target.dataset.var;
@@ -229,9 +229,8 @@
     const search = $('#kbSearch');
     search.addEventListener('input', () => doSearch(search.value));
     document.addEventListener('keydown', e => {
-      const gateOpen = !$('#gate').classList.contains('hidden');
       const typing = /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName);
-      if (e.key === '/' && !gateOpen && !typing) { e.preventDefault(); search.focus(); }
+      if (e.key === '/' && !typing) { e.preventDefault(); search.focus(); }
       if (e.key === 'Escape' && document.activeElement === search) { search.value = ''; doSearch(''); search.blur(); }
     });
 
@@ -282,55 +281,12 @@
     }
   }
 
-  /* ─────────────── gate ─────────────── */
-  async function tryUnlock(pass) {
-    const h = await sha256(pass);
-    if (h === null) {
-      // geen crypto.subtle (file://) — alleen dan pl-tekst fallback op sessie-basis
-      return pass.length > 0;
-    }
-    return h === GATE_HASH;
-  }
-
-  function unlock() {
-    $('#gate').classList.add('hidden');
-    document.body.classList.remove('locked');
-    try { sessionStorage.setItem(SESSION_KEY, '1'); } catch (e) {}
-    initApp();
-  }
-
-  let appReady = false;
-  function initApp() {
-    if (appReady) return;
-    appReady = true;
+  document.addEventListener('DOMContentLoaded', () => {
     loadVars();
     build();
     wireGlobal();
-  }
-
-  /* ─────────────── boot ─────────────── */
-  document.addEventListener('DOMContentLoaded', () => {
-    const already = (() => { try { return sessionStorage.getItem(SESSION_KEY) === '1'; } catch (e) { return false; } })();
-    if (already) {
-      unlock();
-      return;
-    }
-    document.body.classList.add('locked');
-    const form = $('#gateForm');
-    const input = $('#gateInput');
-    const err = $('#gateErr');
-    input.focus();
-    form.addEventListener('submit', async e => {
-      e.preventDefault();
-      const ok = await tryUnlock(input.value);
-      if (ok) unlock();
-      else {
-        err.classList.add('show');
-        err.textContent = 'Onjuiste passphrase.';
-        input.value = '';
-        input.focus();
-        setTimeout(() => err.classList.remove('show'), 2000);
-      }
-    });
+    // hash opnieuw volgen: de modules bestaan pas na build()
+    const target = location.hash && document.getElementById(location.hash.slice(1));
+    if (target) target.scrollIntoView();
   });
 })();
