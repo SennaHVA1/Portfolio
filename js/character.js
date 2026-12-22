@@ -177,16 +177,6 @@
     for (let i = 0; i < 4; i++) quad(inn[i], inn[i + 1], out[i + 1], out[i], COLLAR, 30);
   });
 
-  // lach: hoeveel elk punt verschuift. Mondhoeken omhoog en opzij, wangen een beetje mee
-  function bump(p, x, y, rad) { const a = (Math.abs(p[0]) - x) / rad, b = (p[1] - y) / rad; return Math.exp(-a * a - b * b); }
-  tris.forEach(function (t) {
-    t.s = t.p.map(function (p) {
-      if (p[2] < 250 || HAIR.indexOf(t.c) >= 0) return null;
-      const mouth = bump(p, 155, 1200, 75), cheek = bump(p, 215, 1030, 90), side = p[0] < 0 ? -1 : 1;
-      return mouth + cheek < 0.03 ? null : [side * (24 * mouth + 6 * cheek), -36 * mouth - 14 * cheek, 14 * cheek];
-    });
-  });
-
   // iets breder en minder lang, en draaien om het midden van het hoofd
   tris.forEach(function (t) {
     t.p = t.p.map(function (p) { return [p[0] * 1.04, 845 + (p[1] - 845) * 0.95, p[2] - 90]; });
@@ -216,19 +206,13 @@
     return [Math.round(W / 2 + x1 * f), Math.round(H / 2 + (y1 + 1150 - CY) * f - hop), z2, x1, y1];
   }
 
-  let smile = 0;
-  function pose(t, i) {
-    const p = t.p[i], d = t.s[i];
-    return d && smile ? [p[0] + d[0] * smile, p[1] + d[1] * smile, p[2] + d[2] * smile] : p;
-  }
-
   function draw(blink, spin, hop) {
     img.data.set(back.data);
     depth.fill(-1e9);
     const px = img.data;
     tris.forEach(function (t) {
       if (t.tag === 'lid' && !blink) return;
-      const a = view(pose(t, 0), spin, hop), b = view(pose(t, 1), spin, hop), c = view(pose(t, 2), spin, hop);
+      const a = view(t.p[0], spin, hop), b = view(t.p[1], spin, hop), c = view(t.p[2], spin, hop);
       const area = (b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1]);
       if (!area) return;
       let n = norm(cross([b[3] - a[3], b[4] - a[4], b[2] - a[2]], [c[3] - a[3], c[4] - a[4], c[2] - a[2]]));
@@ -279,10 +263,6 @@
     last = now;
     if (now - pointerAt > 2500) { wantYaw = Math.sin(now / 1700) * 0.75; wantPitch = Math.sin(now / 2600) * 0.06; }
     yaw += (wantYaw - yaw) * 0.16; pitch += (wantPitch - pitch) * 0.16;
-    // af en toe een lichte lach, en altijd na een klik
-    const wantSmile = now % 9000 > 6200 || now - jumpAt < 2400 ? 1 : 0;
-    smile += (wantSmile - smile) * 0.2;
-    if (smile < 0.01) smile = 0;
     // klik: sprong met een draai om zijn as
     const j = Math.min(1, (now - jumpAt) / 900), e = j * j * (3 - 2 * j);
     draw(now % 3700 < 140, j < 1 ? e * Math.PI * 2 : 0, j < 1 ? Math.sin(j * Math.PI) * H * 0.035 : 0);

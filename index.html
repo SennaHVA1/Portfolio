@@ -96,7 +96,6 @@
 
 </head>
 <body>
-  <!-- Psst. Er zijn 5 easter eggs verstopt op deze site. De eerste staat in je console. -->
   <a class="skip" href="#main">Naar de inhoud</a>
 
   <header class="nav">
@@ -143,14 +142,10 @@
         <div class="now">
           <article>
             <h3>SIVON</h3>
-            <p class="org">Mijn opdracht, tot en met maart 2027</p>
-            <p>Via Breinstein werk ik als Young Professional Cyber Security bij SIVON, de ict-coöperatie van schoolbesturen. Ik zit in het programma Digitaal Veilig Onderwijs.</p>
-            <ul>
-              <li>Ik help schoolbesturen de juiste ondersteuning te vinden bij het Normenkader IBP, de normen voor informatiebeveiliging en privacy in het onderwijs.</li>
-              <li>Ik werk mee aan een startscan, een belscript en de registratie van feedback.</li>
-              <li>Ik sluit aan bij bijeenkomsten voor schoolbesturen.</li>
-              <li>Ik deed een cloud risk assessment op een SaaS-applicatie.</li>
-            </ul>
+            <p class="org">Mijn opdracht via Breinstein, tot en met maart 2027</p>
+            <p>Bij SIVON werk ik aan de digitale veiligheid van het onderwijs, binnen het programma Digitaal Veilig Onderwijs.</p>
+            <p>Ik ontwikkel mee aan een startscan die schoolbesturen laat zien welke ondersteuning past bij hun situatie. Daarvoor vertaal ik het Normenkader IBP naar begrijpelijke vragen en concreet advies.</p>
+            <p>Ook denk ik mee over hoe we besturen beter kunnen helpen met informatiebeveiliging en privacy.</p>
           </article>
           <article>
             <h3>Breinstein</h3>
@@ -179,12 +174,12 @@
           <p class="side" data-side="defense"><b>Verdediging.</b> De bot rapporteert gestructureerd wat hij vindt. Zo krijgen organisaties als banken en grote retailers zicht op technieken die hen kunnen raken.</p>
             <p class="tech">Python, Docker, Telegram API, OSINT</p>
           </div>
-          <ol class="flow">
-            <li><b>Joinen</b><span>De bot gaat zelf kanalen en groepen in</span></li>
-            <li><b>Meelezen</b><span>Nieuwe berichten worden gevolgd</span></li>
-            <li><b>Herkennen</b><span>Frauduleuze inhoud en phishing-methoden eruit</span></li>
-            <li><b>Rapporteren</b><span>Gestructureerd, klaar voor analyse</span></li>
-          </ol>
+          <div class="game" id="game">
+            <p class="game-top"><b>Herken jij de fraude?</b><span class="game-count"></span></p>
+            <div class="chat" aria-live="polite"></div>
+            <div class="game-ctrl"></div>
+            <p class="demo-note">Nagebouwd voorbeeld met verzonnen berichten.</p>
+          </div>
         </article>
 
         <article class="case flip">
@@ -233,29 +228,47 @@
     <section class="band panel" id="skills">
       <div class="wrap">
         <h2>Skills</h2>
-        <div class="kit">
-          <div class="kit-side" data-kit="attack">
-            <h3>Aanval</h3>
-            <dl>
-              <dt>Active Directory</dt><dd>Kerberos-aanvallen, Pass the Ticket, Pass the Certificate, DCSync</dd>
-              <dt>Netwerk</dt><dd>Nmap, Metasploit, pivoting en tunneling, SMB en MSSQL</dd>
-              <dt>Web</dt><dd>Burp Suite, OWASP ZAP</dd>
-              <dt>Wachtwoorden</dt><dd>Password attacks, John the Ripper</dd>
-            </dl>
-            <p class="kit-note">Opgedaan in labs van Hack The Box en bij CTF-events.</p>
+        <p class="lead">Elke kaart heeft twee kanten: zo val ik aan in een lab, en zo betrap je me. Draai ze om.</p>
+        <div class="cards">
+          <button type="button" class="card"><span class="card-in">
+            <span class="face-side front"><span class="kant">Aanval</span><b>Poortscan</b><span class="txt">Eerst kijken welke deuren openstaan.</span><svg data-art="scan" viewBox="0 0 200 160" aria-hidden="true"></svg></span>
+            <span class="face-side rear" aria-hidden="true"><span class="kant">Verdediging</span><b>Poortscan</b><span class="txt">Eén adres klopt in korte tijd aan bij honderden poorten. Dat valt op in je firewall-logs.</span><svg data-art="scan" viewBox="0 0 200 160" aria-hidden="true"></svg></span>
+          </span></button>
+          <button type="button" class="card"><span class="card-in">
+            <span class="face-side front"><span class="kant">Aanval</span><b>Password spraying</b><span class="txt">Eén wachtwoord proberen bij iedereen, zodat geen account op slot gaat.</span><svg data-art="spray" viewBox="0 0 200 160" aria-hidden="true"></svg></span>
+            <span class="face-side rear" aria-hidden="true"><span class="kant">Verdediging</span><b>Password spraying</b><span class="txt">Bij veel accounts tegelijk een mislukte login. En met MFA is een goed wachtwoord niet genoeg.</span><svg data-art="spray" viewBox="0 0 200 160" aria-hidden="true"></svg></span>
+          </span></button>
+          <button type="button" class="card"><span class="card-in">
+            <span class="face-side front"><span class="kant">Aanval</span><b>Pass the Ticket</b><span class="txt">Een buitgemaakt Kerberos-ticket gebruiken, zonder het wachtwoord te kennen.</span><svg data-art="ticket" viewBox="0 0 200 160" aria-hidden="true"></svg></span>
+            <span class="face-side rear" aria-hidden="true"><span class="kant">Verdediging</span><b>Pass the Ticket</b><span class="txt">Er duikt een ticket op bij een computer die het nooit heeft aangevraagd.</span><svg data-art="ticket" viewBox="0 0 200 160" aria-hidden="true"></svg></span>
+          </span></button>
+          <button type="button" class="card"><span class="card-in">
+            <span class="face-side front"><span class="kant">Aanval</span><b>DCSync</b><span class="txt">Me voordoen als domain controller en om alle wachtwoordhashes vragen.</span><svg data-art="sync" viewBox="0 0 200 160" aria-hidden="true"></svg></span>
+            <span class="face-side rear" aria-hidden="true"><span class="kant">Verdediging</span><b>DCSync</b><span class="txt">Een replicatieverzoek van iets dat geen domain controller is. Met auditing aan zie je event 4662.</span><svg data-art="sync" viewBox="0 0 200 160" aria-hidden="true"></svg></span>
+          </span></button>
+          <button type="button" class="card"><span class="card-in">
+            <span class="face-side front"><span class="kant">Aanval</span><b>Webapp testen</b><span class="txt">Invoer sturen waar de maker niet op gerekend heeft.</span><svg data-art="web" viewBox="0 0 200 160" aria-hidden="true"></svg></span>
+            <span class="face-side rear" aria-hidden="true"><span class="kant">Verdediging</span><b>Webapp testen</b><span class="txt">Vreemde tekens en een piek aan foutmeldingen in je weblogs. Goede invoercontrole houdt het tegen.</span><svg data-art="web" viewBox="0 0 200 160" aria-hidden="true"></svg></span>
+          </span></button>
+          <button type="button" class="card"><span class="card-in">
+            <span class="face-side front"><span class="kant">Aanval</span><b>Pivoting</b><span class="txt">Via één overgenomen computer door naar het netwerk erachter.</span><svg data-art="pivot" viewBox="0 0 200 160" aria-hidden="true"></svg></span>
+            <span class="face-side rear" aria-hidden="true"><span class="kant">Verdediging</span><b>Pivoting</b><span class="txt">Een werkplek praat ineens met servers waar hij nooit komt. Segmentatie houdt de schade klein.</span><svg data-art="pivot" viewBox="0 0 200 160" aria-hidden="true"></svg></span>
+          </span></button>
+        </div>
+        <div class="tools">
+          <div>
+            <h3>Waarmee ik aanval</h3>
+            <p>Kerberos-aanvallen, Pass the Certificate, Nmap, Metasploit, tunneling, SMB en MSSQL, Burp Suite, OWASP ZAP en John the Ripper. Opgedaan in labs van Hack The Box en bij CTF-events.</p>
           </div>
-          <div class="kit-side" data-kit="defense">
-            <h3>Verdediging</h3>
-            <dl>
-              <dt>Kwetsbaarheden</dt><dd>Kwetsbaarhedenbeheer volgens ISO 27001</dd>
-              <dt>Monitoring</dt><dd>SOC-analyse, Splunk, Wireshark</dd>
-              <dt>Cloud en infra</dt><dd>Azure, Windows Server, VMware, netwerk- en databasebeveiliging</dd>
-              <dt>Kaders</dt><dd>ISO 27001/27002, Normenkader IBP, NIS2, DORA, NIST, AVG</dd>
-              <dt>Risico</dt><dd>Cloud risk assessments, rapporteren in gewone taal</dd>
-            </dl>
+          <div>
+            <h3>Waarmee ik verdedig</h3>
+            <p>Kwetsbaarhedenbeheer, SOC-analyse, Splunk, Wireshark, Azure, Windows Server, VMware, netwerk- en databasebeveiliging en cloud risk assessments. Kaders: ISO 27001/27002, Normenkader IBP, NIS2, DORA, NIST en AVG.</p>
+          </div>
+          <div>
+            <h3>Voor allebei</h3>
+            <p>Python, Bash, PowerShell, SQL, Linux, Docker en Git. En bevindingen uitleggen in gewone taal.</p>
           </div>
         </div>
-        <p class="both"><b>Voor allebei:</b> Python, Bash, PowerShell, SQL, Linux, Docker en Git.</p>
       </div>
     </section>
 
@@ -268,7 +281,7 @@
           <div>
             <h3>Young Professional Cyber Security</h3>
             <p class="org">SIVON, via Breinstein</p>
-            <p>Schoolbesturen op weg helpen met het Normenkader IBP, binnen het programma Digitaal Veilig Onderwijs.</p>
+            <p>Meewerken aan een startscan voor schoolbesturen, op basis van het Normenkader IBP.</p>
           </div>
         </li>
         <li>
@@ -351,7 +364,6 @@
         <div>
           <p class="big-p">Ik kom uit Purmerend, werk rustig en gestructureerd, en wil altijd weten hoe iets in elkaar zit.</p>
           <p>Wat ik leuk vind aan security is dat je twee keer naar hetzelfde systeem kijkt. Eerst: hoe kom ik erin? Daarna: hoe had iemand me kunnen tegenhouden? Die tweede vraag maakt je beter in de eerste, en andersom.</p>
-          <p>Buiten werk ben ik van voetbal, Formule 1, darten, Pokémonkaarten, Marvel en GTA 6. Een paar daarvan zitten verstopt op deze site.</p>
         </div>
       </div>
     </section>
@@ -377,6 +389,7 @@
   </footer>
 
   <div id="toast" role="status"></div>
+  <script src="js/play.js"></script>
   <script src="js/character.js"></script>
   <script src="js/main.js"></script>
 </body>

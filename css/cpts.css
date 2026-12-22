@@ -1,6 +1,6 @@
 /* CPTS-kennisbank. Kleuren en fonts komen uit tokens.css. */
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-html { font-size: 17px; scroll-behavior: smooth; }
+html { font-size: 17px; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: rgb(219 168 55 / 0.25); }
 fieldset { border: 0; min-width: 0; }
 img { display: block; }
 a { color: inherit; }
@@ -422,3 +422,62 @@ body.kb :is(.kb-card-d, .kb-mod-intro, .kb-group-intro) code { color: var(--ink)
 #kbToast { visibility: hidden; }
 #kbToast.show { visibility: visible; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+
+/* ── telefoon en tablet ── */
+.kb-vars-toggle, .kb-home { display: none; }
+@media (max-width: 900px) {
+  .kb-top .kb-icon-btn { width: 44px; height: 44px; }
+  #kbToast { width: max-content; max-width: calc(100% - 2rem); }
+  .kb-brand { min-height: 44px; }
+  body.kb .kb-search input { height: 44px; font-size: 1rem; padding-right: 0.6rem; }
+  .kb-switch span { display: grid; align-items: center; min-height: 38px; }
+
+  /* variabelen achter een knop; velden van 16px of meer, zodat iOS niet inzoomt */
+  .kb-vars { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.5rem; padding-block: 0; }
+  .kb-vars-toggle {
+    grid-column: 1 / -1; display: flex; align-items: center; gap: 0.5rem; min-height: 50px; min-width: 0;
+    background: none; border: 0; color: var(--text); font-size: 0.95rem; text-align: left; white-space: nowrap; cursor: pointer;
+  }
+  .kb-vars-toggle b { font-family: var(--f-mono); font-weight: 500; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .kb-vars-toggle .act { margin-left: auto; color: var(--gold-bright); font-weight: 640; text-decoration: underline; text-underline-offset: 4px; }
+  .kb-vars:not(.open) > :is(.kb-var, .kb-vars-reset) { display: none; }
+  .kb-vars.open { padding-bottom: 1rem; }
+  .kb-var label { flex: 0 0 6.2rem; min-height: 44px; display: grid; align-items: center; font-size: 0.85rem; }
+  .kb-var input, .kb-var input.wide { flex: 1; width: 100%; min-width: 0; height: 44px; font-size: 1rem; }
+  .kb-vars-reset { margin: 0; min-height: 44px; font-size: 0.95rem; }
+
+  /* menu */
+  .kb-side { width: min(310px, 86vw); height: 100dvh; visibility: hidden; transition: transform 0.3s var(--ease), visibility 0.3s; overscroll-behavior: contain; }
+  .kb-side.open { visibility: visible; }
+  body.kb .kb-side a { min-height: 44px; font-size: 1rem; }
+  body.kb .kb-side .kb-home { display: flex; margin-bottom: 1rem; font-weight: 640; color: var(--gold-bright); }
+
+  /* onderwerpen */
+  .kb-main { padding-top: 1.75rem; }
+  /* balk, target en tekst op dezelfde lijn */
+  .kb-top, .kb-vars, .kb-main { padding-inline: clamp(1.1rem, 3.5vw, 3rem); }
+  .kb-mod { margin-bottom: 2.4rem; }
+  .kb-group { margin-bottom: 0.5rem; }
+  .kb-group:not(.collapsed) { margin-bottom: 1.75rem; }
+  .kb-group-h { min-height: 48px; margin-bottom: 0; padding: 0.6rem 0.8rem; background: var(--surface); line-height: 1.3; }
+  .kb-group-h .count { margin-left: auto; }
+  .kb-group-body { padding-top: 0.9rem; }
+  .kb-group-intro { margin-top: 0; }
+
+  /* kopieerknop naast de code in plaats van eroverheen */
+  .kb-code { display: flex; flex-direction: row-reverse; }
+  .kb-code pre { flex: 1; min-width: 0; }
+  body.kb .kb-code pre { padding: 0.85rem 0.9rem; }
+  .kb-code .kb-copy { position: static; flex: 0 0 44px; width: 44px; height: auto; min-height: 44px; border-width: 0 0 0 1px; }
+  #kbTop { width: 48px; height: 48px; }
+}
+@media (max-width: 560px) {
+  .kb-keys { display: none; }
+  .kb-search .s-icon { left: 0.65rem; }
+  body.kb .kb-search input { padding-left: 2rem; }
+  .kb-mod-ico { display: none; }
+  .kb-mod-head h2 { line-height: 1.2; }
+  body.kb .kb-card { padding: 1rem; }
+  /* lange commando's lopen door op de volgende regel */
+  .kb-code pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+}

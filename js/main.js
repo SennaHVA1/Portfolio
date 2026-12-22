@@ -1,7 +1,6 @@
 (function () {
   'use strict';
   const $ = function (s) { return document.querySelector(s); };
-  const still = matchMedia('(prefers-reduced-motion: reduce)');
 
   /* Melding */
   const toastEl = $('#toast');
@@ -119,8 +118,6 @@
       up[i] = !up[i];
       if (!up[writer] && up.some(Boolean)) writer = up.indexOf(true);
       draw();
-      // drie kruizen op een rij
-      if (!up.some(Boolean)) toast('❌❌❌ Ajax is de beste club van Nederland');
     }
 
     X.forEach(function (_, i) {
@@ -134,55 +131,5 @@
       if (n) toggle(+n.dataset.node);
     });
     draw();
-  }());
-
-  /* ── Easter eggs ── (niet verder lezen als je ze zelf wilt vinden) */
-
-  // 1. Pokémon: trainer card in de console
-  (function () {
-    const g = 'color:#b98512;font-weight:bold;font-family:monospace', n = 'font-family:monospace';
-    console.log('%c★ TRAINER CARD: SENNA HOGENDOORN ★', g);
-    console.log('%cHP   100 / 100\nATK  Penetration testing\nDEF  SOC-analyse\nSPD  Python, Linux, Docker\nBadges: HvA \'25, Breinstein, SIVON\nLocatie: Purmerend', n);
-    console.log('%cGoed bezig, trainer. Nog vier te gaan.', g);
-  }());
-
-  // 2. Formule 1: zes keer snel van kant wisselen
-  (function () {
-    let times = [];
-    document.addEventListener('modechange', function () {
-      const now = Date.now();
-      times = times.filter(function (t) { return now - t < 6000; }).concat(now);
-      if (times.length < 6) return;
-      times = [];
-      toast('DRS open 🏎️');
-      if (still.matches) return;
-      const car = document.createElement('div');
-      car.className = 'f1';
-      car.textContent = '🏎️';
-      car.addEventListener('animationend', function () { car.remove(); });
-      document.body.appendChild(car);
-    });
-  }());
-
-  // 3. Marvel: Konami-code
-  (function () {
-    const SEQ = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
-    let pos = 0;
-    document.addEventListener('keydown', function (e) {
-      pos = e.key === SEQ[pos] ? pos + 1 : (e.key === SEQ[0] ? 1 : 0);
-      if (pos === SEQ.length) { pos = 0; toast('S.H.I.E.L.D. clearance level 7. Welkom, Kazuhisa Hashimoto.'); }
-    });
-  }());
-
-  // 4. Ajax: zit in de failover-demo
-
-  // 5. Jordan: 23 keer op het logo onderaan
-  (function () {
-    let n = 0, t;
-    $('#footLogo').addEventListener('click', function () {
-      clearTimeout(t);
-      t = setTimeout(function () { n = 0; }, 4000);
-      if (++n === 23) { n = 0; toast('👟 Wings. Air Jordan 1 High OG'); }
-    });
   }());
 }());

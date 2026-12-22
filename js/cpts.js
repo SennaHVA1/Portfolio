@@ -28,6 +28,9 @@
     return str.replace(/\{\{(\w+)\}\}/g, (_, k) => (VARS[k] != null ? VARS[k] : '{{' + k + '}}'));
   }
 
+  // zelfde, maar voor tekst die als HTML op de pagina komt
+  const substHTML = (str) => str.replace(/\{\{(\w+)\}\}/g, (m, k) => (VARS[k] != null ? esc(VARS[k]) : m));
+
   /* ─────────────── code highlighting ───────────────
      Werkt op reeds ge-escapete tekst. Vervangt {{VAR}} als laatste. */
   function highlight(raw) {
@@ -54,13 +57,13 @@
     let tags = (it.tags || []).map(t => '<span class="kb-tag">' + esc(t) + '</span>').join('');
     let html = '<div class="kb-card" data-search="' + esc(norm(it.h + ' ' + (it.d || '') + ' ' + (it.code || '') + ' ' + (it.tags || []).join(' '))) + '">';
     html += '<div class="kb-card-h"><h4>' + esc(it.h) + '</h4><div class="kb-card-tags">' + tags + '</div></div>';
-    if (it.d) html += '<div class="kb-card-d">' + it.d + '</div>';
+    if (it.d) html += '<div class="kb-card-d">' + substHTML(it.d) + '</div>';
     if (it.code) {
-      html += '<div class="kb-code"><button class="kb-copy" title="Kopieer">' + copyIco + '</button>' +
+      html += '<div class="kb-code"><button class="kb-copy" title="Kopieer" aria-label="Kopieer">' + copyIco + '</button>' +
         '<pre data-raw="' + esc(substPlain(it.code)) + '"><code>' + highlight(it.code) + '</code></pre></div>';
     }
     if (it.note) {
-      html += '<div class="kb-note ' + (it.note.type === 'warn' ? 'warn' : '') + '">' + noteIco + '<div>' + it.note.text + '</div></div>';
+      html += '<div class="kb-note ' + (it.note.type === 'warn' ? 'warn' : '') + '">' + noteIco + '<div>' + substHTML(it.note.text) + '</div></div>';
     }
     html += '</div>';
     return html;
@@ -74,7 +77,7 @@
       let items = g.items.map(renderItem).join('');
       let gintro = g.intro ? '<div class="kb-group-intro">' + g.intro + '</div>' : '';
       return '<div class="kb-group" id="' + m.id + '-g' + gi + '">' +
-        '<div class="kb-group-h"><span class="chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>' +
+        '<div class="kb-group-h" role="button" tabindex="0" aria-expanded="true"><span class="chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>' +
         esc(g.title) + '<span class="count">' + g.items.length + '</span></div>' +
         '<div class="kb-group-body">' + gintro + items + '</div></div>';
     }).join('');
@@ -94,7 +97,7 @@
       if (!byCat[c]) { byCat[c] = []; order.push(c); }
       byCat[c].push(m);
     });
-    return order.map(c =>
+    return '<a class="kb-home" href="index.html">Terug naar de site</a>' + order.map(c =>
       '<div class="kb-side-group"><div class="kb-side-h">' + esc(c) + '</div>' +
       byCat[c].map(m =>
         '<a href="#' + m.id + '" data-id="' + m.id + '"><span class="dot"></span>' + esc(m.name) + '</a>'
@@ -107,20 +110,30 @@
     const nDone = KB_MODULES.filter(m => m.done).length;
     return '<div class="kb-hero">' +
       '<h1>CPTS-kennisbank</h1>' +
-      '<p>Mijn aantekeningen voor het CPTS-traject van Hack The Box, open voor iedereen: uitleg, methodiek en commando\'s per onderwerp. Vul je target in de balk hierboven in en de commando\'s passen zich aan. Zoeken gaat met <kbd>/</kbd>.</p><p>Gebruik dit alleen op systemen waar je toestemming voor hebt.</p>' +
+      '<p>Mijn aantekeningen voor het CPTS-traject van Hack The Box, open voor iedereen: uitleg, methodiek en commando\'s per onderwerp. Vul je target in de balk hierboven in en de commando\'s passen zich aan. <span class="kb-keys">Zoeken gaat met <kbd>/</kbd>.</span></p><p>Gebruik dit alleen op systemen waar je toestemming voor hebt.</p>' +
       '<div class="kb-hero-meta"><span><b>' + KB_MODULES.length + '</b> modules</span>' +
       '<span><b>' + nSnip + '</b> snippets</span>' +
       '<span><b>' + nDone + '</b> voltooid</span>' +
       '<span>Laatst bijgewerkt <b>jul 2026</b></span></div></div>';
   }
 
+  /* ─────────────── mobiel ─────────────── */
+  // op een smal scherm staan de onderwerpen dicht, anders is de pagina eindeloos lang
+  const phone = matchMedia('(max-width: 900px)');
+  function setCollapsed(grp, shut) {
+    grp.classList.toggle('collapsed', shut);
+    $('.kb-group-h', grp).setAttribute('aria-expanded', String(!shut));
+  }
+  function collapseAll(shut) { $$('.kb-group').forEach(g => setCollapsed(g, shut)); }
+  function showTarget() { $('#varsToggle b').textContent = VARS[KB_VARS[0].key]; }
+
   /* ─────────────── build ─────────────── */
   function build() {
     // variabelen-balk
-    $('#kbVars').innerHTML = '<span class="kb-vars-lbl">Target</span>' +
+    $('#kbVars').innerHTML = '<button class="kb-vars-toggle" id="varsToggle" aria-expanded="false">Target: <b></b><span class="act">Aanpassen</span></button><span class="kb-vars-lbl">Target</span>' +
       KB_VARS.map(v =>
-        '<div class="kb-var"><label>' + esc(v.label) + '</label>' +
-        '<input data-var="' + v.key + '" class="' + (v.wide ? 'wide' : '') + '" value="' + esc(VARS[v.key]) + '" spellcheck="false"></div>'
+        '<div class="kb-var"><label for="var-' + v.key + '">' + esc(v.label) + '</label>' +
+        '<input id="var-' + v.key + '" autocapitalize="off" autocorrect="off" autocomplete="off" data-var="' + v.key + '" class="' + (v.wide ? 'wide' : '') + '" value="' + esc(VARS[v.key]) + '" spellcheck="false"></div>'
       ).join('') +
       '<button class="kb-vars-reset" id="varsReset">reset</button>';
 
@@ -129,6 +142,8 @@
       KB_MODULES.map(renderModule).join('') +
       '<div class="kb-empty" id="kbEmpty" style="display:none">Geen resultaten voor <b id="kbEmptyQ"></b></div>';
 
+    if (phone.matches) collapseAll(true);
+    showTarget();
     wire();
   }
 
@@ -143,7 +158,7 @@
 
   function wire() {
     // scrollspy
-    const links = $$('#kbSide a');
+    const links = $$('#kbSide a[data-id]');
     const spy = new IntersectionObserver(entries => {
       entries.forEach(e => {
         if (e.isIntersecting) {
@@ -157,7 +172,11 @@
     links.forEach(l => l.addEventListener('click', () => closeSide()));
 
     // groepen in/uitklappen
-    $$('.kb-group-h').forEach(h => h.addEventListener('click', () => h.parentElement.classList.toggle('collapsed')));
+    $$('.kb-group-h').forEach(h => {
+      const flip = () => setCollapsed(h.parentElement, !h.parentElement.classList.contains('collapsed'));
+      h.addEventListener('click', flip);
+      h.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
+    });
   }
 
   /* ─────────────── zoeken ─────────────── */
@@ -174,12 +193,13 @@
           if (match) grpHas = true;
         });
         grp.style.display = grpHas ? '' : 'none';
-        if (q) grp.classList.remove('collapsed');
+        if (q) setCollapsed(grp, false);
         if (grpHas) modHas = true;
       });
       mod.style.display = modHas ? '' : 'none';
       if (modHas) anyGlobal = true;
     });
+    if (!q && phone.matches) collapseAll(true);
     $('#kbEmpty').style.display = anyGlobal ? 'none' : 'block';
     if (!anyGlobal) $('#kbEmptyQ').textContent = q;
   }
@@ -215,11 +235,20 @@
       if (!key) return;
       VARS[key] = e.target.value;
       saveVars();
+      showTarget();
       fullRebuild(true);
     });
     $('#kbVars').addEventListener('click', e => {
+      const tog = e.target.closest('#varsToggle');
+      if (tog) {
+        const open = $('#kbVars').classList.toggle('open');
+        tog.setAttribute('aria-expanded', String(open));
+        $('.act', tog).textContent = open ? 'Klaar' : 'Aanpassen';
+        return;
+      }
       if (e.target.id !== 'varsReset') return;
-      KB_VARS.forEach(v => VARS[v.key] = v.def);
+      KB_VARS.forEach(v => { VARS[v.key] = v.def; $('[data-var="' + v.key + '"]').value = v.def; });
+      showTarget();
       saveVars();
       fullRebuild(false);
       toast('Variabelen gereset');
@@ -231,6 +260,7 @@
     document.addEventListener('keydown', e => {
       const typing = /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName);
       if (e.key === '/' && !typing) { e.preventDefault(); search.focus(); }
+      if (e.key === 'Escape') closeSide();
       if (e.key === 'Escape' && document.activeElement === search) { search.value = ''; doSearch(''); search.blur(); }
     });
 
@@ -269,7 +299,7 @@
       '<div class="kb-empty" id="kbEmpty" style="display:none">Geen resultaten voor <b id="kbEmptyQ"></b></div>';
 
     // herstel collapsed
-    collapsed.forEach(id => { const g = document.getElementById(id); if (g) g.classList.add('collapsed'); });
+    collapsed.forEach(id => { const g = document.getElementById(id); if (g) setCollapsed(g, true); });
     wire();
     if (q) doSearch(q);
     window.scrollTo(0, y);
