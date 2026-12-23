@@ -1,5 +1,5 @@
 /* "Wat je browser over je vertelt". Leest pas iets uit na een klik.
-   Eén verzoek, naar de eigen server: /api/ip (functions/api/ip.js). De rest blijft op de pagina. Geen opslag. */
+   Eén verzoek, naar de eigen server: /api/ip (worker/index.js). De rest blijft op de pagina. Geen opslag. */
 (function () {
   'use strict';
   const box = document.getElementById('leak');
