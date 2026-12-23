@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="nl" data-mode="attack">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hier is niets | Senna Hogendoorn</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0f0f0e">
+  <!-- Paden vanaf de root: deze pagina verschijnt op elk adres dat niet bestaat. -->
+  <link rel="icon" type="image/png" href="/logo_goat_2_BlackBackground.png">
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/mode.js"></script>
+</head>
+<body>
+  <header class="nav">
+    <a href="/" class="brand"><svg class="logo" viewBox="60 0 880 1000" aria-hidden="true"><path class="lg-gold" d="M502 8 732 144 733 276 499 140 386 208 387 254 811 498 811 192 925 259 926 744 811 809 812 634 269 320 266 147Z"/><path class="lg-ink" d="M191 192 191 364 734 678 734 857 499 992 264 856 269 621 388 688 388 793 498 857 613 792 614 745 192 500 192 811 75 744 78 258Z"/></svg><span>Senna Hogendoorn</span></a>
+    <fieldset class="switch" style="margin-left:auto">
+      <legend>Bekijk de site vanuit</legend>
+      <label><input type="radio" name="mode" value="attack" checked><span>Aanval</span></label>
+      <label><input type="radio" name="mode" value="defense"><span>Verdediging</span></label>
+    </fieldset>
+  </header>
+
+  <main class="lost">
+    <div>
+      <h1>Hier is niets.</h1>
+      <p class="quote">Ik heb ook al gezocht.</p>
+      <p class="side" data-side="attack">Een aanvaller probeert nu gewoon het volgende adres, en daarna nog duizend.</p>
+      <p class="side" data-side="defense">Eén keer een 404 is een tikfout. Duizend in een minuut is iemand die zoekt wat je vergeten bent.</p>
+      <div class="actions">
+        <a class="btn" href="/">Terug naar de site</a>
+        <a class="btn ghost" href="/cpts.html">Naar de kennisbank</a>
+      </div>
+    </div>
+    <canvas id="character" class="lost-face" data-scene="fog" width="360" height="330" role="img" aria-label="Senna als poppetje uit een oude 3D-game, zoekend in de mist"></canvas>
+  </main>
+  <script src="/js/character.js"></script>
+</body>
+</html>

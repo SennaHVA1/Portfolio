@@ -228,6 +228,24 @@ h3 { font-size: 1.3rem; font-weight: 680; line-height: 1.2; letter-spacing: -0.0
   clip-path: polygon(0 0, 100% 0, 100% 78.5%, 50% 100%, 0 78.5%);
 }
 
+/* Wat je browser vertelt (js/browser.js) */
+#browser { padding-bottom: calc(9vw + clamp(4.5rem, 10vw, 8rem)); } /* contact schuift er schuin overheen */
+#browser + .contact { margin-top: -9vw; position: relative; }
+.leak-note { margin-top: 1.25rem; max-width: 60ch; color: var(--muted); }
+.leak-out { margin-top: 3rem; }
+.leak-out .big-p { font-size: clamp(1.5rem, 3.4vw, 2.5rem); font-weight: 680; font-stretch: 108%; line-height: 1.2; letter-spacing: -0.02em; max-width: 30ch; }
+.leak-head { margin: 2.5rem 0 0.75rem; width: calc((100% - 13rem) * 0.6); margin-left: auto; color: var(--gold-text); font-weight: 640; }
+.leak-out dl > div { display: grid; grid-template-columns: 9rem minmax(0, 1fr) minmax(0, 1.5fr); gap: 0.25rem 2rem; padding-block: 1.1rem; border-top: 1px solid var(--line); }
+.leak-out dt { color: var(--muted); }
+.leak-val { font-weight: 660; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+
+/* 404 */
+.lost { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: 2rem; min-height: calc(100svh - 68px); width: min(1240px, 100% - 2.5rem); margin-inline: auto; padding-block: 2rem; }
+.lost h1 { font-size: clamp(2.6rem, 6.1vw, 5.4rem); }
+.lost .side { background: none; padding: 0; margin-top: 1.25rem; max-width: 40ch; }
+.lost .quote { margin-top: 1.25rem; }
+.lost-face { display: block; width: 100%; height: auto; aspect-ratio: 360 / 330; image-rendering: pixelated; cursor: pointer; }
+
 /* Contact: gouden vlak met schuine bovenkant */
 .contact {
   background: var(--gold); color: var(--on-gold);
@@ -291,6 +309,13 @@ footer p:last-child { margin-left: auto; }
   .now, .case, .case.flip, .more, .tools, .certs, .about { grid-template-columns: minmax(0, 1fr); }
   .case.flip .case-text { order: 0; }
   .about h2 { margin-bottom: 1.5rem; }
+  #browser { padding-bottom: calc(9vw + 3.5rem); }
+  #leakBtn { width: 100%; justify-content: center; }
+  .leak-out { margin-top: 2.25rem; }
+  .leak-head { width: auto; margin-left: 0; margin-top: 2rem; }
+  .leak-out dl > div { grid-template-columns: minmax(0, 1fr); padding-block: 0.9rem; }
+  .lost { grid-template-columns: minmax(0, 1fr); align-content: center; gap: 1rem; min-height: 0; }
+  .lost-face { grid-row: 1; width: min(100%, 420px); margin-inline: auto; }
   .face { width: min(80%, 320px); margin-inline: auto; }
   .chat { min-height: 19rem; }
   .cards { grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; gap: 0.75rem; }

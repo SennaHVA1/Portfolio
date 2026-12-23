@@ -368,6 +368,64 @@
       </div>
     </section>
 
+    <section class="band panel" id="browser">
+      <div class="wrap" id="leak">
+        <h2>Wat je browser over je vertelt</h2>
+        <p class="lead">Elke site die je opent kan dit uitlezen, zonder het te vragen. Deze site doet het pas als jij klikt.</p>
+        <button type="button" class="btn" id="leakBtn" aria-expanded="false" aria-controls="leakOut">Laat zien wat ik prijsgeef</button>
+        <p class="leak-note">Je IP-adres vraag ik na je klik op bij de server van deze site. De rest blijft in je browser. Ik sla niets op en deel het met niemand. Controleren kan: open het netwerktabblad (F12) en klik, je ziet één verzoek.</p>
+        <div class="leak-out" id="leakOut" hidden>
+          <p class="big-p" data-leak="zin"></p>
+          <p class="leak-head" data-side="attack">Wat een aanvaller eraan heeft</p>
+          <p class="leak-head" data-side="defense">Wat je ertegen doet</p>
+          <dl>
+            <div>
+              <dt>IP-adres</dt>
+              <dd class="leak-val" data-leak="ip" aria-live="polite"></dd>
+              <dd data-side="attack">Dit verraadt je provider en ongeveer waar je bent. Genoeg voor een geloofwaardig mailtje van "je provider".</dd>
+              <dd data-side="defense">Met een VPN ziet de site jouw adres niet. Je VPN-aanbieder ziet het dan wel.</dd>
+            </div>
+            <div>
+              <dt>Apparaat</dt>
+              <dd class="leak-val" data-leak="apparaat"></dd>
+              <dd data-side="attack">Zo weet ik welke nagemaakte inlogpagina er bij jou echt uitziet.</dd>
+              <dd data-side="defense">Houd je browser bijgewerkt. Aan een oude versie zie je welke lekken nog openstaan.</dd>
+            </div>
+            <div>
+              <dt>Taal en tijdzone</dt>
+              <dd class="leak-val" data-leak="plek"></dd>
+              <dd data-side="attack">Een nepmail in de juiste taal, op een moment dat jij aan het werk bent.</dd>
+              <dd data-side="defense">Een VPN verandert je tijdzone niet. Tor Browser geeft voor iedereen dezelfde door.</dd>
+            </div>
+            <div>
+              <dt>Scherm</dt>
+              <dd class="leak-val" data-leak="scherm"></dd>
+              <dd data-side="attack">Los zegt het weinig. Samen met de rest maakt het je herkenbaar.</dd>
+              <dd data-side="defense">Tor Browser rondt je venster af op vaste maten, zodat je minder opvalt.</dd>
+            </div>
+            <div>
+              <dt>Hardware</dt>
+              <dd class="leak-val" data-leak="hardware"></dd>
+              <dd data-side="attack">Een zeldzame combinatie werkt als vingerafdruk. Daar is geen cookie voor nodig.</dd>
+              <dd data-side="defense">Brave en Firefox hebben bescherming ingebouwd tegen dit soort herkenning.</dd>
+            </div>
+            <div>
+              <dt>Je kwam via</dt>
+              <dd class="leak-val" data-leak="herkomst"></dd>
+              <dd data-side="attack">Ik kan inspelen op de site waar je net vandaan komt.</dd>
+              <dd data-side="defense">Sites kunnen dit zelf beperken met een Referrer-Policy.</dd>
+            </div>
+            <div>
+              <dt>Gedrag</dt>
+              <dd class="leak-val" data-leak="gedrag"></dd>
+              <dd data-side="attack">Of je rustig leest, twijfelt of haast hebt. Haast is waar phishing op drijft.</dd>
+              <dd data-side="defense">Een blocker als uBlock Origin houdt de meeste bekende trackers tegen.</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
     <section class="contact" id="contact">
       <div class="wrap">
         <h2>Contact</h2>
@@ -391,6 +449,7 @@
   <div id="toast" role="status"></div>
   <script src="js/play.js"></script>
   <script src="js/character.js"></script>
+  <script src="js/browser.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
